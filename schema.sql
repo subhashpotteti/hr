@@ -1,0 +1,36 @@
+CREATE DATABASE IF NOT EXISTS `hr` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `hr`;
+
+CREATE TABLE IF NOT EXISTS `employees` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `employee_id` varchar(20) DEFAULT NULL,
+  `first_name` varchar(100) NOT NULL,
+  `last_name` varchar(100) NOT NULL,
+  `mobile` varchar(15) NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `age` tinyint unsigned NOT NULL,
+  `gender` varchar(20) NOT NULL,
+  `blood_group` varchar(10) NOT NULL,
+  `aadhaar_number` varchar(20) NOT NULL,
+  `pan_number` varchar(20) NOT NULL,
+  `emergency_contact_name` varchar(150) NOT NULL,
+  `emergency_contact_relation` varchar(100) NOT NULL,
+  `emergency_contact_number` varchar(15) NOT NULL,
+  `house_no` varchar(100) NOT NULL,
+  `street` varchar(150) NOT NULL,
+  `area` varchar(150) NOT NULL,
+  `city` varchar(100) NOT NULL,
+  `district` varchar(100) NOT NULL,
+  `state` varchar(100) NOT NULL,
+  `pincode` varchar(10) NOT NULL,
+  `live_photo` longtext NOT NULL,
+  `status` enum('Inactive','Active') NOT NULL DEFAULT 'Inactive',
+  `approved_by` varchar(100) DEFAULT NULL,
+  `approved_at` datetime DEFAULT NULL,
+  `created_at` datetime NOT NULL,
+  `updated_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `employee_id_unique` (`employee_id`),
+  UNIQUE KEY `email_unique` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
